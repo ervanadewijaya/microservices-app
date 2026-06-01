@@ -268,6 +268,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
+    public void updateUserProductRelationName(Long productId, String productName) {
+        log.info("START updateUserProductRelationName productId={} productName={}", productId, productName);
+        userProductRepository.updateProductNameByProductId(productId, productName);
+        log.info("END updateUserProductRelationName productId={}", productId);
+    }
+
+    @Override
     public List<UserInternalResponse> getUsersByProductId(Long productId) {
         log.info("START getUsersByProductId productId={}", productId);
 

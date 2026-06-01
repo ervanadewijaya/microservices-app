@@ -103,6 +103,10 @@ public class ProductServiceImpl implements ProductService {
         Product saved = productRepository.save(product);
         log.info("UPDATED product id={}", saved.getId());
 
+        // sync product name to user-service
+        log.info("CALL user-service update user_product name productId={}", id);
+        userClient.updateUserProductRelationName(id, saved.getProductName());
+
         // publish kafka event, key = productCode
         kafkaProducer.send(saved.getProductCode(), ProductActivityEvent.builder()
                 .transactionNumber(trx)

@@ -30,6 +30,13 @@ public class UserClient {
         log.info("DONE user-service DELETE productId={}", productId);
     }
 
+    public void updateUserProductRelationName(Long productId, String productName) {
+        String url = userServiceUrl + "/internal/users/product/" + productId + "/name?productName=" + productName;
+        log.info("CALL user-service PUT {} productId={}", url, productId);
+        restTemplate.put(url, null);
+        log.info("DONE user-service PUT productId={}", productId);
+    }
+
     public List<UserSummaryResponse> getUsersByProductId(Long productId) {
         String url = userServiceUrl + "/internal/users/product/" + productId;
         log.info("CALL user-service GET {} productId={}", url, productId);

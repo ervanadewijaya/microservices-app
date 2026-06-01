@@ -25,5 +25,7 @@ public interface UserService {
 
     void deleteUserProductRelations(Long productId);
 
+    void updateUserProductRelationName(Long productId, String productName);
+
     List<UserInternalResponse> getUsersByProductId(Long productId);
 }
