@@ -17,9 +17,9 @@ public interface UserProductRepository extends JpaRepository<UserProduct, Long> 
 
     List<UserProduct> findByProductId(Long productId);
 
-    @Modifying
-    @Query("UPDATE UserProduct up SET up.productName = :productName WHERE up.productId = :productId")
-    void updateProductNameByProductId(Long productId, String productName);
-
     List<UserProduct> findByUserIdIn(List<Long> userIds);
+
+    @Modifying
+    @Query("UPDATE UserProduct u SET u.productName = :productName WHERE u.productId = :productId")
+    void updateProductNameByProductId(Long productId, String productName);
 }
